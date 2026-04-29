@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca de Atas Vigentes - PNCP</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #003366 0%, #0055aa 100%);
+        }
+        .search-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h2 { color: #003366; margin-top: 0; font-size: 1.5rem; }
+        p { color: #666; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: #003366;
+            outline: none;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #28a745; /* Verde para indicar 'vigente/disponível' */
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        .badge {
+            display: inline-block;
+            background: #e1f5fe;
+            color: #01579b;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="search-container">
+    <h2>Pesquisar Atas</h2>
+    <p>Busca rápida no Portal Nacional de Contratações Públicas</p>
+    
+    <input type="text" id="searchTerm" placeholder="O que você procura hoje?" autofocus onkeypress="handleKeyPress(event)">
+    <button onclick="buscarPNCP()">Pesquisar Atas Vigentes</button>
+    
+    <div class="badge">Esfera Federal | Status: Vigente</div>
+</div>
+
+<script>
+    function buscarPNCP() {
+        const termo = document.getElementById('searchTerm').value;
+        if (!termo) {
+            alert("Por favor, digite o nome do item.");
+            return;
+        }
+        
+        // URL configurada exatamente para Atas Federais Vigentes
+        const urlBase = "https://pncp.gov.br/app/atas";
+        const params = `?pagina=1&esferas=F&q=${encodeURIComponent(termo)}&status=vigente`;
+        
+        window.open(urlBase + params, '_blank');
+    }
+
+    function handleKeyPress(e) {
+        if (e.key === 'Enter') {
+            buscarPNCP();
+        }
+    }
+</script>
+
+</body>
+</html>
